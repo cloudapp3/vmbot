@@ -1,0 +1,5 @@
+/vmbot
+*.db
+*.json.tmp
+state.json
+.env

@@ -1,0 +1,23 @@
+[Unit]
+Description=vmbot - Zero-Captcha Telegram Group Anti-Ad Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=vmbot
+Group=vmbot
+EnvironmentFile=/etc/vmbot/vmbot.env
+StateDirectory=vmbot
+WorkingDirectory=/var/lib/vmbot
+ExecStart=/usr/local/bin/vmbot
+Restart=on-failure
+RestartSec=3s
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+MemoryMax=64M
+
+[Install]
+WantedBy=multi-user.target
